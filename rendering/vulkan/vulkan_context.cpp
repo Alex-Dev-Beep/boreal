@@ -1,9 +1,10 @@
 #include "vulkan_context.hpp"
 
 #include <window/window.hpp>
+#include <vulkan/instance.hpp>
 
 void VulkanContext::initVulkan() {
-    VulkanContext::createInstance();
+    Instance instance;
 }
 
 void VulkanContext::cleanup() {
