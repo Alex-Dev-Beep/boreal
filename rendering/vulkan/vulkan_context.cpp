@@ -3,12 +3,11 @@
 #include <window/window.hpp>
 
 void VulkanContext::initVulkan() {
-    Window::init();
     VulkanContext::createInstance();
 }
 
 void VulkanContext::cleanup() {
-    Window::cleanup();
+
 }
 
 void VulkanContext::mainLoop() {
