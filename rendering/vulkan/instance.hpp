@@ -13,4 +13,5 @@ class Instance {
     private:
     static inline vkb::Instance vkbInstance{};
     static void createInstance();
+    static void destroyInstance();
 };

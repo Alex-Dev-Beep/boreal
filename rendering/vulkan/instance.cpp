@@ -15,9 +15,7 @@ Instance::Instance() {
 }
 
 Instance::~Instance() {
-    if (vkbInstance) {
-        vkb::destroy_instance(vkbInstance);
-    }
+    Instance::destroyInstance();
 }
 
 void Instance::createInstance() {
@@ -30,4 +28,10 @@ void Instance::createInstance() {
     }
 
     vkbInstance = instanceResult.value();
+}
+
+void Instance::destroyInstance() {
+    if (vkbInstance) {
+        vkb::destroy_instance(vkbInstance);
+    }
 }

@@ -2,9 +2,11 @@
 
 #include <window/window.hpp>
 #include <vulkan/instance.hpp>
+#include <vulkan/surface.hpp>
 
 void VulkanContext::initVulkan() {
     Instance instance;
+    Surface surface;
 }
 
 void VulkanContext::cleanup() {
