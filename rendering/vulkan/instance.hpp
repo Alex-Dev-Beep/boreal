@@ -2,6 +2,7 @@
 
 #include <vulkan/vulkan.h>
 #include <VkBootstrap.h>
+#include <memory>
 
 class Instance {
     public:

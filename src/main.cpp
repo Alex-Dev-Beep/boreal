@@ -5,9 +5,11 @@
 #include <vulkan/vulkan_context.hpp>
 
 void run() {
-    VulkanContext::initVulkan();
-    VulkanContext::mainLoop();
-    VulkanContext::cleanup();
+    VulkanContext context;
+
+    context.initVulkan();
+    context.mainLoop();
+    context.cleanup();
 }
 
 int main() {

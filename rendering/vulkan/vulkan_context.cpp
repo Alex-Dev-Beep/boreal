@@ -1,12 +1,12 @@
 #include "vulkan_context.hpp"
 
 #include <window/window.hpp>
-#include <vulkan/instance.hpp>
-#include <vulkan/surface.hpp>
+
+#include <memory>
 
 void VulkanContext::initVulkan() {
-    Instance instance;
-    Surface surface;
+    instance = std::make_unique<Instance>();
+    surface = std::make_unique<Surface>();
 }
 
 void VulkanContext::cleanup() {
