@@ -3,11 +3,12 @@
 #include <stdexcept>
 
 #include <vulkan/vulkan_context.hpp>
+#include <window/window.hpp>
 
 void run() {
     VulkanContext context;
 
-    context.initVulkan();
+    context.initVulkan(window.getWindow());
     context.mainLoop();
     context.cleanup();
 }

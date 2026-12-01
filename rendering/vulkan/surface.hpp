@@ -1,17 +1,19 @@
 #pragma once
 
 #include <vulkan/vulkan.h>
-#include <memory>
+#include <SDL3/SDL.h>
 
 class Surface {
 public:
-    Surface();
+    Surface(VkInstance instance, SDL_Window* window);
     ~Surface();
+
     VkSurfaceKHR getSurface() const;
 
 private:
-    static inline VkSurfaceKHR surface = VK_NULL_HANDLE;
+    VkInstance instance = VK_NULL_HANDLE;
+    VkSurfaceKHR surface = VK_NULL_HANDLE;
 
-    static void createSurface();
-    static void destroySurface();
+    void createSurface(SDL_Window* window);
+    void destroySurface();
 };

@@ -1,37 +1,55 @@
-#include "vulkan_context.hpp"
+
 #include "instance.hpp"
 
-#include <VkBootstrap.h>
-
-#include <iostream>
 #include <stdexcept>
+#include <utility>
 
 Instance::Instance() {
-    std::cout << "Creating Vulkan instance..." << std::endl;
-
-    Instance::createInstance();
-
-    std::cout << "Vulkan instance created successfully." << std::endl;
+    create();
 }
 
 Instance::~Instance() {
-    Instance::destroyInstance();
+    destroy();
 }
 
-void Instance::createInstance() {
-    vkb::InstanceBuilder instance_builder;
-    auto instanceResult = instance_builder.use_default_debug_messenger().request_validation_layers().build();
+Instance::Instance(Instance&& other) noexcept
+    : instance(std::exchange(other.instance, {})) {}
 
-    if (!instanceResult) {
-        std::cerr << "Failed to create Vulkan instance: " << instanceResult.error().message() << std::endl;
-        throw std::runtime_error("Failed to create Vulkan instance");
+Instance& Instance::operator=(Instance&& other) noexcept {
+    if (this != &other) {
+        destroy();
+        instance = std::exchange(other.instance, {});
     }
 
-    vkbInstance = instanceResult.value();
+    return *this;
 }
 
-void Instance::destroyInstance() {
-    if (vkbInstance) {
-        vkb::destroy_instance(vkbInstance);
+void Instance::create() {
+    vkb::InstanceBuilder builder;
+
+    auto result = builder.build();
+
+    if (!result) {
+        throw std::runtime_error(
+            "Failed to create Vulkan instance: " +
+            result.error().message()
+        );
     }
+
+    instance = result.value();
+}
+
+void Instance::destroy() noexcept {
+    if (instance) {
+        vkb::destroy_instance(instance);
+        instance = {};
+    }
+}
+
+VkInstance Instance::get() const noexcept {
+    return instance.instance;
+}
+
+const vkb::Instance& Instance::getVkbInstance() const noexcept {
+    return instance;
 }

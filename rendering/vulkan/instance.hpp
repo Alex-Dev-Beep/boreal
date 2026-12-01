@@ -1,18 +1,29 @@
+
 #pragma once
 
-#include <vulkan/vulkan.h>
+#include <vulkan/vulkan.hpp>
 #include <VkBootstrap.h>
-#include <memory>
 
-class Instance {
-    public:
+class Instance final {
+public:
     Instance();
     ~Instance();
 
-    static VkInstance getInstance() { return vkbInstance.instance; }
+    Instance(const Instance&) = delete;
+    Instance& operator=(const Instance&) = delete;
 
-    private:
-    static inline vkb::Instance vkbInstance{};
-    static void createInstance();
-    static void destroyInstance();
+    Instance(Instance&& other) noexcept;
+    Instance& operator=(Instance&& other) noexcept;
+
+    [[nodiscard]]
+    VkInstance get() const noexcept;
+
+    [[nodiscard]]
+    const vkb::Instance& getVkbInstance() const noexcept;
+
+private:
+    vkb::Instance instance{};
+
+    void create();
+    void destroy() noexcept;
 };
