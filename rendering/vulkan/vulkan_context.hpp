@@ -1,28 +1,48 @@
 #pragma once
 
-#include <vulkan/vulkan.h>
-#include <memory>
+#include <SDL3/SDL.h>
 
 #include <vulkan/instance.hpp>
 #include <vulkan/surface.hpp>
 #include <vulkan/physical_device.hpp>
+#include <vulkan/device.hpp>
 
-class VulkanContext {
+class VulkanContext final {
 public:
-    void initVulkan(SDL_Window* window);
-    void mainLoop();
-    void cleanup();
+    explicit VulkanContext(SDL_Window* window);
 
-    Instance& getInstance() {
-        return *instance;
-    }
+    VulkanContext(const VulkanContext&) = delete;
+    VulkanContext& operator=(const VulkanContext&) = delete;
+    VulkanContext(VulkanContext&&) = delete;
+    VulkanContext& operator=(VulkanContext&&) = delete;
 
-    Surface& getSurface() {
-        return *surface;
-    }
+    [[nodiscard]]
+    Instance& getInstance() noexcept;
+
+    [[nodiscard]]
+    const Instance& getInstance() const noexcept;
+
+    [[nodiscard]]
+    Surface& getSurface() noexcept;
+
+    [[nodiscard]]
+    const Surface& getSurface() const noexcept;
+
+    [[nodiscard]]
+    PhysicalDevice& getPhysicalDevice() noexcept;
+
+    [[nodiscard]]
+    const PhysicalDevice& getPhysicalDevice() const noexcept;
+
+    [[nodiscard]]
+    Device& getDevice() noexcept;
+
+    [[nodiscard]]
+    const Device& getDevice() const noexcept;
 
 private:
-    std::unique_ptr<Instance> instance;
-    std::unique_ptr<Surface> surface;
-    std::unique_ptr<PhysicalDevice> physicalDevice;
+    Instance instance;
+    Surface surface;
+    PhysicalDevice physicalDevice;
+    Device device;
 };

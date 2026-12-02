@@ -3,17 +3,24 @@
 #include <vulkan/vulkan.h>
 #include <SDL3/SDL.h>
 
-class Surface {
+class Surface final {
 public:
     Surface(VkInstance instance, SDL_Window* window);
-    ~Surface();
+    ~Surface() noexcept;
 
-    VkSurfaceKHR getSurface() const;
+    Surface(const Surface&) = delete;
+    Surface& operator=(const Surface&) = delete;
+
+    Surface(Surface&& other) noexcept;
+    Surface& operator=(Surface&& other) noexcept;
+
+    [[nodiscard]]
+    VkSurfaceKHR getSurface() const noexcept;
 
 private:
     VkInstance instance = VK_NULL_HANDLE;
     VkSurfaceKHR surface = VK_NULL_HANDLE;
 
-    void createSurface(SDL_Window* window);
-    void destroySurface();
+    void create(SDL_Window* window);
+    void destroy() noexcept;
 };

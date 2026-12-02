@@ -1,47 +1,56 @@
 #include "window.hpp"
 
-#include <stdexcept>
 #include <iostream>
-
-SDL_Window* Window::sdl_window = nullptr;
-int Window::width = 0;
-int Window::height = 0;
-
-Window window(800, 600, "Boreal");
+#include <stdexcept>
+#include <string>
 
 Window::Window(int width, int height, const char* title) {
-    std::cout << "Initializing window..." << std::endl;
-
-    Window::init(width, height, title);
-
-    std::cout << "Window initialized." << std::endl;
+    create(width, height, title);
 }
 
 Window::~Window() {
-    Window::cleanup();
+    destroy();
 }
 
-void Window::init(int w, int h, const char* title) {
+void Window::create(int width, int height, const char* title) {
     if (!SDL_Init(SDL_INIT_VIDEO)) {
         throw std::runtime_error(SDL_GetError());
     }
 
-    Window::width = w;
-    Window::height = h;
-
-    sdl_window = SDL_CreateWindow(
+    sdlWindow = SDL_CreateWindow(
         title,
-        w,
-        h,
+        width,
+        height,
         SDL_WINDOW_VULKAN
     );
 
-    if (!sdl_window) {
-        throw std::runtime_error(SDL_GetError());
+    if (!sdlWindow) {
+        const std::string error = SDL_GetError();
+        SDL_Quit();
+        throw std::runtime_error(error);
     }
+
+    this->width = width;
+    this->height = height;
 }
 
-void Window::cleanup() {
-    SDL_DestroyWindow(sdl_window);
+void Window::destroy() noexcept {
+    if (sdlWindow) {
+        SDL_DestroyWindow(sdlWindow);
+        sdlWindow = nullptr;
+    }
+
     SDL_Quit();
+}
+
+SDL_Window* Window::getWindow() const noexcept {
+    return sdlWindow;
+}
+
+int Window::getWidth() const noexcept {
+    return width;
+}
+
+int Window::getHeight() const noexcept {
+    return height;
 }

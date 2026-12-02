@@ -2,22 +2,30 @@
 
 #include <SDL3/SDL.h>
 
-class Window {
-    public:
+class Window final {
+public:
     Window(int width, int height, const char* title);
     ~Window();
 
-    static SDL_Window* getWindow() { return sdl_window; }
-    static int getWidth() { return width; }
-    static int getHeight() { return height; }
+    Window(const Window&) = delete;
+    Window& operator=(const Window&) = delete;
+    Window(Window&&) = delete;
+    Window& operator=(Window&&) = delete;
 
-    private:
-    static SDL_Window* sdl_window;
-    static int width;
-    static int height;
-    
-    static void init(int w, int h, const char* title);
-    static void cleanup();
+    [[nodiscard]]
+    SDL_Window* getWindow() const noexcept;
+
+    [[nodiscard]]
+    int getWidth() const noexcept;
+
+    [[nodiscard]]
+    int getHeight() const noexcept;
+
+private:
+    SDL_Window* sdlWindow = nullptr;
+    int width = 0;
+    int height = 0;
+
+    void create(int width, int height, const char* title);
+    void destroy() noexcept;
 };
-
-extern Window window;

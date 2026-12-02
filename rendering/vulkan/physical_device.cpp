@@ -1,22 +1,18 @@
 #include <vulkan/physical_device.hpp>
-#include <vulkan/vulkan_context.hpp>
 
 #include <iostream>
+#include <stdexcept>
+#include <string>
 
-void PhysicalDevice::pickPhysicalDevice(VulkanContext& context) {
+PhysicalDevice::PhysicalDevice(const vkb::Instance& instance, VkSurfaceKHR surface) {
 
-    vkb::PhysicalDeviceSelector selector{
-        context.getInstance().getVkbInstance()
-    };
+    auto result = vkb::PhysicalDeviceSelector{instance}.set_surface(surface).select();
 
-    auto phys_ret = selector
-        .set_surface(context.getSurface().getSurface())
-        .select();
-
-    if (!phys_ret) {
-        std::cerr << "Failed to select Vulkan Physical Device. Error: " << phys_ret.error().message() << "\n";
-        if (phys_ret.error() == vkb::PhysicalDeviceError::no_suitable_device) {
-            const auto& detailed_reasons = phys_ret.detailed_failure_reasons();
+    if (!result) {
+        std::cerr << "Failed to select Vulkan Physical Device. Error: "
+                  << result.error().message() << "\n";
+        if (result.error() == vkb::PhysicalDeviceError::no_suitable_device) {
+            const auto& detailed_reasons = result.detailed_failure_reasons();
             if (!detailed_reasons.empty()) {
                 std::cerr << "GPU Selection failure reasons:\n";
                 for (const std::string& reason : detailed_reasons) {
@@ -27,16 +23,14 @@ void PhysicalDevice::pickPhysicalDevice(VulkanContext& context) {
 
         throw std::runtime_error("Failed to select Vulkan Physical Device");
     }
+
+    physicalDevice = result.value();
 }
 
-PhysicalDevice::PhysicalDevice(VulkanContext& context) {
-    std::cout << "Selecting Vulkan physical device..." << std::endl;
-
-    pickPhysicalDevice(context);
-
-    std::cout << "Vulkan physical device selected successfully." << std::endl;
+VkPhysicalDevice PhysicalDevice::get() const noexcept {
+    return physicalDevice.physical_device;
 }
 
-PhysicalDevice::~PhysicalDevice() {
-    // No explicit cleanup needed for vkb::PhysicalDevice
+vkb::PhysicalDevice PhysicalDevice::getVkbPhysicalDevice() const noexcept {
+    return physicalDevice;
 }

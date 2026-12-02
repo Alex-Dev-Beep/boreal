@@ -3,19 +3,19 @@
 #include <vulkan/vulkan.h>
 #include <VkBootstrap.h>
 
-class VulkanContext;
-
-class PhysicalDevice {
+class PhysicalDevice final {
 public:
-    PhysicalDevice(VulkanContext& context);
-    ~PhysicalDevice();
+    PhysicalDevice(const vkb::Instance& instance, VkSurfaceKHR surface);
 
-    static vkb::PhysicalDevice getVkbPhysicalDevice() {
-        return vkbPhysicalDevice;
-    }
+    PhysicalDevice(const PhysicalDevice&) = delete;
+    PhysicalDevice& operator=(const PhysicalDevice&) = delete;
+
+    [[nodiscard]]
+    VkPhysicalDevice get() const noexcept;
+
+    [[nodiscard]]
+    vkb::PhysicalDevice getVkbPhysicalDevice() const noexcept;
 
 private:
-    static inline vkb::PhysicalDevice vkbPhysicalDevice{};
-
-    static void pickPhysicalDevice(VulkanContext& context);
+    vkb::PhysicalDevice physicalDevice{};
 };

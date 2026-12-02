@@ -1,32 +1,31 @@
 #include <vulkan/vulkan_context.hpp>
-#include <window/window.hpp>
 
-#include <memory>
+VulkanContext::VulkanContext(SDL_Window* window)
+    : instance(),
+      surface(instance.get(), window),
+      physicalDevice(instance.getVkbInstance(), surface.getSurface()),
+      device(physicalDevice) {}
 
-void VulkanContext::initVulkan(SDL_Window* window) {
-    instance = std::make_unique<Instance>();
-
-    surface = std::make_unique<Surface>(
-        instance->getVkbInstance(),
-        window
-    );
-
-    physicalDevice = std::make_unique<PhysicalDevice>(*this);
+Instance& VulkanContext::getInstance() noexcept {
+    return instance;
 }
 
-void VulkanContext::cleanup() {
-
+const Instance& VulkanContext::getInstance() const noexcept {
+    return instance;
 }
 
-void VulkanContext::mainLoop() {
-    bool running = true;
-    SDL_Event event;
+Surface& VulkanContext::getSurface() noexcept {
+    return surface;
+}
 
-    while (running) {
-        while (SDL_PollEvent(&event)) {
-            if (event.type == SDL_EVENT_QUIT) {
-                running = false;
-            }
-        }
-    }
+const Surface& VulkanContext::getSurface() const noexcept {
+    return surface;
+}
+
+PhysicalDevice& VulkanContext::getPhysicalDevice() noexcept {
+    return physicalDevice;
+}
+
+const PhysicalDevice& VulkanContext::getPhysicalDevice() const noexcept {
+    return physicalDevice;
 }

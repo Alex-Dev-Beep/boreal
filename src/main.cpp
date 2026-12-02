@@ -6,11 +6,19 @@
 #include <window/window.hpp>
 
 void run() {
-    VulkanContext context;
+    Window window(800, 600, "Boreal");
+    VulkanContext context(window.getWindow());
 
-    context.initVulkan(window.getWindow());
-    context.mainLoop();
-    context.cleanup();
+    bool running = true;
+    SDL_Event event;
+
+    while (running) {
+        while (SDL_PollEvent(&event)) {
+            if (event.type == SDL_EVENT_QUIT) {
+                running = false;
+            }
+        }
+    }
 }
 
 int main() {
