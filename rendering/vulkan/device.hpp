@@ -22,8 +22,16 @@ public:
     [[nodiscard]]
     const vkb::Device& getVkbDevice() const noexcept;
 
+    [[nodiscard]]
+    VkQueue getGraphicsQueue() const noexcept;
+
+    [[nodiscard]]
+    VkQueue getPresentQueue() const noexcept;
+
 private:
     vkb::Device vkbDevice{};
+    VkQueue graphicsQueue{};
+    VkQueue presentQueue{};
 
     void create(const PhysicalDevice& physicalDevice);
     void destroy() noexcept;
