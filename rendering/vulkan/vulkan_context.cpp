@@ -4,7 +4,8 @@ VulkanContext::VulkanContext(SDL_Window* window)
     : instance(),
       surface(instance.get(), window),
       physicalDevice(instance.getVkbInstance(), surface.getSurface()),
-      device(physicalDevice) {}
+      device(physicalDevice),
+      swapchain(device) {}
 
 Instance& VulkanContext::getInstance() noexcept {
     return instance;

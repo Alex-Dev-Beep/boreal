@@ -27,10 +27,10 @@ PhysicalDevice::PhysicalDevice(const vkb::Instance& instance, VkSurfaceKHR surfa
     physicalDevice = result.value();
 }
 
-VkPhysicalDevice PhysicalDevice::get() const noexcept {
+const VkPhysicalDevice PhysicalDevice::get() const noexcept {
     return physicalDevice.physical_device;
 }
 
-vkb::PhysicalDevice PhysicalDevice::getVkbPhysicalDevice() const noexcept {
+const vkb::PhysicalDevice PhysicalDevice::getVkbPhysicalDevice() const noexcept {
     return physicalDevice;
 }

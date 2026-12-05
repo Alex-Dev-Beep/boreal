@@ -64,7 +64,11 @@ void Device::create(const PhysicalDevice& physicalDevice) {
 void Device::destroy() noexcept {
     if (vkbDevice) {
         vkb::destroy_device(vkbDevice);
+        vkbDevice = {};
     }
+
+    graphicsQueue = {};
+    presentQueue = {};
 }
 
 VkDevice Device::get() const noexcept {

@@ -6,6 +6,7 @@
 #include <vulkan/surface.hpp>
 #include <vulkan/physical_device.hpp>
 #include <vulkan/device.hpp>
+#include <vulkan/swapchain.hpp>
 
 class VulkanContext final {
 public:
@@ -45,4 +46,5 @@ private:
     Surface surface;
     PhysicalDevice physicalDevice;
     Device device;
+    Swapchain swapchain;
 };

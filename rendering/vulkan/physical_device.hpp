@@ -11,10 +11,10 @@ public:
     PhysicalDevice& operator=(const PhysicalDevice&) = delete;
 
     [[nodiscard]]
-    VkPhysicalDevice get() const noexcept;
+    const VkPhysicalDevice get() const noexcept;
 
     [[nodiscard]]
-    vkb::PhysicalDevice getVkbPhysicalDevice() const noexcept;
+    const vkb::PhysicalDevice getVkbPhysicalDevice() const noexcept;
 
 private:
     vkb::PhysicalDevice physicalDevice{};
