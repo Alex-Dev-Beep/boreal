@@ -1,0 +1,17 @@
+﻿{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Boreal (Debug)",
+      "type": "lldb",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/debug/boreal_renderer.exe",
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "CMake: build Debug",
+      "args": [],
+      "environment": [
+        { "name": "VULKAN_SDK", "value": "${env:VULKAN_SDK}" }
+      ]
+    }
+  ]
+}

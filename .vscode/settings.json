@@ -1,0 +1,10 @@
+{
+  "clangd.path": "C:/Program Files/LLVM/bin/clangd.exe",
+  "clangd.arguments": ["--background-index", "--clang-tidy", "--completion-style=detailed", "--compile-commands-dir=${workspaceFolder}/build/debug"],
+  "cmake.generator": "Ninja",
+  "cmake.configurePreset": "debug",
+  "cmake.buildPreset": "debug",
+  "cmake.copyCompileCommands": "${workspaceFolder}/compile_commands.json",
+  "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools",
+  "files.associations": { "*.h": "c", "*.hpp": "cpp" }
+}
