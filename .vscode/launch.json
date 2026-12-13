@@ -1,4 +1,4 @@
-﻿{
+{
   "version": "0.2.0",
   "configurations": [
     {
@@ -9,6 +9,7 @@
       "cwd": "${workspaceFolder}",
       "preLaunchTask": "CMake: build Debug",
       "args": [],
+      "console": "externalTerminal",
       "environment": [
         { "name": "VULKAN_SDK", "value": "${env:VULKAN_SDK}" }
       ]
