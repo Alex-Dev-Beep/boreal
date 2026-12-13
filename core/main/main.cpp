@@ -1,6 +1,11 @@
-#include <iostream>
+#include "window.hpp"
 
 int main() {
-    std::cout << "Hello, Boreal Renderer!" << std::endl;
+    Window window("Boreal", 640, 480);
+
+    while (!window.shouldClose()) {
+        window.pollEvents();
+    }
+
     return 0;
 }

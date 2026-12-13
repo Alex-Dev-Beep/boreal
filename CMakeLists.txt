@@ -68,6 +68,7 @@ include_directories(
 
     "${CMAKE_SOURCE_DIR}/core/app"
     "${CMAKE_SOURCE_DIR}/core/main"
+    "${CMAKE_SOURCE_DIR}/window"
     "${CMAKE_SOURCE_DIR}/rendering"
 
     "${CMAKE_SOURCE_DIR}/thirdparty/vma"
@@ -97,6 +98,8 @@ target_include_directories(cgltf INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/thirdpar
 add_executable(boreal_renderer
   core/main/main.cpp
   core/app/app.hpp
+  window/window.hpp
+  window/window.cpp
 )
 
 target_compile_options(boreal_renderer PRIVATE
