@@ -57,13 +57,22 @@ if(NOT EXISTS "${VULKAN_SDK}/Include/vulkan/vulkan.h")
 endif()
 
 # Supply SDK/STL include roots directly; no vcvars/Developer Prompt setup is used.
-include_directories(SYSTEM
-  "${BOREAL_MSVC_STL_ROOT}/include"
-  "${BOREAL_WINDOWS_SDK_INCLUDE}/ucrt"
-  "${BOREAL_WINDOWS_SDK_INCLUDE}/shared"
-  "${BOREAL_WINDOWS_SDK_INCLUDE}/um"
-  "${BOREAL_WINDOWS_SDK_INCLUDE}/winrt"
-  "${VULKAN_SDK}/Include")
+include_directories(
+    SYSTEM
+    "${BOREAL_MSVC_STL_ROOT}/include"
+    "${BOREAL_WINDOWS_SDK_INCLUDE}/ucrt"
+    "${BOREAL_WINDOWS_SDK_INCLUDE}/shared"
+    "${BOREAL_WINDOWS_SDK_INCLUDE}/um"
+    "${BOREAL_WINDOWS_SDK_INCLUDE}/winrt"
+    "${VULKAN_SDK}/Include"
+
+    "${CMAKE_SOURCE_DIR}/core/app"
+    "${CMAKE_SOURCE_DIR}/core/main"
+    "${CMAKE_SOURCE_DIR}/rendering"
+
+    "${CMAKE_SOURCE_DIR}/thirdparty/vma"
+)
+
 link_directories("${BOREAL_MSVC_STL_ROOT}/lib/x64"
   "${BOREAL_WINDOWS_SDK_LIB}/ucrt/x64"
   "${BOREAL_WINDOWS_SDK_LIB}/um/x64"
@@ -81,20 +90,30 @@ set(GLM_BUILD_TESTS OFF CACHE BOOL "" FORCE)
 set(GLM_BUILD_INSTALL OFF CACHE BOOL "" FORCE)
 add_subdirectory(thirdparty/glm EXCLUDE_FROM_ALL)
 
-set(VK_BOOTSTRAP_TEST OFF CACHE BOOL "" FORCE)
-add_subdirectory(thirdparty/vk-bootstrap EXCLUDE_FROM_ALL)
-
 # cgltf is a single-header library without an upstream CMake target.
 add_library(cgltf INTERFACE)
 target_include_directories(cgltf INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/cgltf")
-add_executable(boreal_renderer main.cpp)
+
+add_executable(boreal_renderer
+  core/main/main.cpp
+  core/app/app.hpp
+)
+
 target_compile_options(boreal_renderer PRIVATE
   $<$<COMPILE_LANGUAGE:C>:-fuse-ld=lld>
-  $<$<COMPILE_LANGUAGE:CXX>:-fuse-ld=lld>)
+  $<$<COMPILE_LANGUAGE:CXX>:-fuse-ld=lld>
+)
+
 target_link_options(boreal_renderer PRIVATE -fuse-ld=lld)
+
 target_link_libraries(boreal_renderer PRIVATE
-  SDL3::SDL3-shared glm::glm vk-bootstrap::vk-bootstrap cgltf)
+  SDL3::SDL3-shared
+  glm::glm
+  cgltf
+)
+
 add_custom_command(TARGET boreal_renderer POST_BUILD
   COMMAND ${CMAKE_COMMAND} -E copy_if_different
-    $<TARGET_FILE:SDL3::SDL3-shared> $<TARGET_FILE_DIR:boreal_renderer>)
-
+    $<TARGET_FILE:SDL3::SDL3-shared>
+    $<TARGET_FILE_DIR:boreal_renderer>
+)
