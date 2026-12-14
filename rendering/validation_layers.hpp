@@ -44,4 +44,7 @@ namespace ValidationLayers {
         VkDebugUtilsMessengerEXT* pDebugMessenger
     );
 
+    void setupDebugMessenger(VkInstance instance);
+
+    inline VkDebugUtilsMessengerEXT debugMessenger = VK_NULL_HANDLE;
 }
