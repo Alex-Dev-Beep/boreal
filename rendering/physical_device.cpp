@@ -32,7 +32,7 @@ void PhysicalDevice::pickPhysicalDevice(VkInstance instance) {
     }
 }
 
-QueueFamilyIndices PhysicalDevice::findQueueFamilies(VkPhysicalDevice device) const {
+const QueueFamilyIndices findQueueFamilies(VkPhysicalDevice device) {
     QueueFamilyIndices indices;
     
     uint32_t queueFamilyCount = 0;

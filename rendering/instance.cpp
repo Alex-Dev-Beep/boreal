@@ -34,7 +34,7 @@ void Instance::create() {
 
     VkDebugUtilsMessengerCreateInfoEXT debugCreateInfo{};
     if (ValidationLayers::enableValidationLayers) {
-        createInfo.enabledLayerCount = static_cast<uint32_t>(ValidationLayers::validationLayers.size());
+        createInfo.enabledLayerCount = 0;
         createInfo.ppEnabledLayerNames = ValidationLayers::validationLayers.data();
 
         ValidationLayers::populateDebugMessengerCreateInfo(debugCreateInfo);

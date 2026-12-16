@@ -132,6 +132,8 @@ add_executable(boreal_renderer
   rendering/validation_layers.cpp
   rendering/physical_device.hpp
   rendering/physical_device.cpp
+  rendering/device.cpp
+  rendering/device.hpp
 )
 
 # Compiler options

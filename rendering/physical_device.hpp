@@ -29,10 +29,10 @@ private:
     void pickPhysicalDevice(VkInstance instance);
     bool isDeviceSuitable(VkPhysicalDevice device) const;
 
-    QueueFamilyIndices findQueueFamilies(
-        VkPhysicalDevice device
-    ) const;
-
     VkPhysicalDevice physicalDevice = VK_NULL_HANDLE;
     QueueFamilyIndices queueFamilyIndices;
 };
+
+const QueueFamilyIndices findQueueFamilies(
+    VkPhysicalDevice device
+);
