@@ -134,6 +134,8 @@ add_executable(boreal_renderer
   rendering/physical_device.cpp
   rendering/device.cpp
   rendering/device.hpp
+  rendering/surface.hpp
+  rendering/surface.cpp
 )
 
 # Compiler options

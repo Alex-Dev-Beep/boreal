@@ -7,15 +7,16 @@
 
 struct QueueFamilyIndices {
     std::optional<uint32_t> graphicsFamily;
+    std::optional<uint32_t> presentFamily;
 
-    bool isComplete() const {
-        return graphicsFamily.has_value();
+    bool isComplete() {
+        return graphicsFamily.has_value() && presentFamily.has_value();
     }
 };
 
 class PhysicalDevice {
 public:
-    explicit PhysicalDevice(VkInstance instance);
+    explicit PhysicalDevice(VkInstance instance, VkSurfaceKHR surface);
 
     VkPhysicalDevice get() const {
         return physicalDevice;
@@ -26,13 +27,14 @@ public:
     }
 
 private:
-    void pickPhysicalDevice(VkInstance instance);
-    bool isDeviceSuitable(VkPhysicalDevice device) const;
+    void pickPhysicalDevice(VkInstance instance, VkSurfaceKHR surface);
+    bool isDeviceSuitable(VkPhysicalDevice device, VkSurfaceKHR surface) const;
 
     VkPhysicalDevice physicalDevice = VK_NULL_HANDLE;
     QueueFamilyIndices queueFamilyIndices;
 };
 
 const QueueFamilyIndices findQueueFamilies(
-    VkPhysicalDevice device
+    VkPhysicalDevice device, 
+    VkSurfaceKHR surface
 );

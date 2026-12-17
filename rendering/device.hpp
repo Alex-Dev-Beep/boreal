@@ -4,7 +4,7 @@
 
 class Device {
 public:
-    explicit Device(VkPhysicalDevice physicalDevice);
+    explicit Device(VkPhysicalDevice physicalDevice, VkSurfaceKHR surface);
 
     VkDevice get() const {
         return device;
@@ -12,7 +12,10 @@ public:
 
 private:
     VkDevice device;
-    VkQueue graphicsQueue;
 
-    void createLogicalDevice(VkPhysicalDevice physicalDevice);
+    VkQueue graphicsQueue;
+    VkQueue presentQueue;
+
+    void createLogicalDevice(VkPhysicalDevice physicalDevice, VkSurfaceKHR surface);
+    void cleanup();
 };
