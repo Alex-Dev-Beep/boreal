@@ -1,4 +1,4 @@
-﻿
+
 cmake_minimum_required(VERSION 3.25)
 project(boreal_renderer LANGUAGES C CXX)
 
@@ -103,6 +103,11 @@ set(SDL_TEST_LIBRARY OFF CACHE BOOL "" FORCE)
 set(SDL_TESTS OFF CACHE BOOL "" FORCE)
 
 add_subdirectory(thirdparty/SDL EXCLUDE_FROM_ALL)
+
+# SDL GameInput header search must precede the Windows SDK header.
+target_compile_options(SDL3-shared PRIVATE
+  -iquote "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/SDL/src/core/windows/gameinput"
+)
 
 # GLM
 set(GLM_BUILD_TESTS OFF CACHE BOOL "" FORCE)
