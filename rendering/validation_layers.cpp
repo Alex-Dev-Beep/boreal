@@ -105,8 +105,7 @@ namespace ValidationLayers {
     std::vector<const char*> getRequiredExtensions() {
         Uint32 extensionCount = 0;
 
-        const char* const* sdlExtensions =
-            SDL_Vulkan_GetInstanceExtensions(&extensionCount);
+        const char* const* sdlExtensions = SDL_Vulkan_GetInstanceExtensions(&extensionCount);
 
         if (!sdlExtensions) {
             throw std::runtime_error(SDL_GetError());
@@ -130,6 +129,7 @@ namespace ValidationLayers {
         VkDebugUtilsMessengerCreateInfoEXT createInfo;
         populateDebugMessengerCreateInfo(createInfo);
 
+        // create debug messenger
         if (createDebugUtilsMessenger(instance, &createInfo, nullptr, &debugMessenger) != VK_SUCCESS) {
             throw std::runtime_error("failed to set up debug messenger!");
         }

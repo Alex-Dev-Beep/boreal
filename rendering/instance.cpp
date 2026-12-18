@@ -12,6 +12,7 @@ Instance::~Instance() {
 }
 
 void Instance::create() {
+    // check validation layers
     if (ValidationLayers::enableValidationLayers && !ValidationLayers::checkValidationLayerSupport()) {
         throw std::runtime_error("validation layers requested, but not available!");
     }
@@ -28,13 +29,14 @@ void Instance::create() {
     createInfo.sType = VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO;
     createInfo.pApplicationInfo = &appInfo;
 
+    // get required extensions
     auto extensions = ValidationLayers::getRequiredExtensions();
     createInfo.enabledExtensionCount = static_cast<uint32_t>(extensions.size());
     createInfo.ppEnabledExtensionNames = extensions.data();
 
     VkDebugUtilsMessengerCreateInfoEXT debugCreateInfo{};
     if (ValidationLayers::enableValidationLayers) {
-        createInfo.enabledLayerCount = 0;
+        createInfo.enabledLayerCount = 0; // we disable layers because vulkan since 1.0 doesn't need them
         createInfo.ppEnabledLayerNames = ValidationLayers::validationLayers.data();
 
         ValidationLayers::populateDebugMessengerCreateInfo(debugCreateInfo);
