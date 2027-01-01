@@ -1,5 +1,8 @@
+#include <SDL3/SDL.h>
+#include <vulkan/vulkan.h>
+
 #include <iostream>
 
 int main() {
-	std::cout << "i" << std::endl;
+	std::cout << "hai" << std::endl;
 }
