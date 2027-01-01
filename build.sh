@@ -1,5 +1,8 @@
-mkdir build
-cmake -S . -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
-cd build
-make
-./boreal
+#!/bin/bash
+
+set -e
+
+cmake -S . -B build
+cmake --build build -j$(nproc)
+
+SDL_VIDEODRIVER=x11 ./build/boreal

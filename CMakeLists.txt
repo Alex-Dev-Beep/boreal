@@ -20,7 +20,6 @@ target_sources(${PROJECT_NAME}
 
 target_compile_definitions(${PROJECT_NAME}
     PRIVATE
-        SDL_MAIN_USE_CALLBACKS
         VK_NO_PROTOTYPES
 )
 
